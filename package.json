@@ -9,10 +9,11 @@
     "db:migrate": "node scripts/migrate.mjs",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "NODE_ENV=production SESSION_SECRET=test-session-secret CLIENTCHASE_ALLOW_PGLITE=1 tsx --test tests/production.test.ts tests/auth.test.ts"
+    "test": "NODE_ENV=production SESSION_SECRET=test-session-secret CLIENTCHASE_ALLOW_PGLITE=1 tsx --test tests/production.test.ts tests/auth.test.ts tests/scheduled-reminders.test.ts"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.4",
+    "@netlify/functions": "^7.1.1",
     "next": "15.5.9",
     "pg": "^8.23.1",
     "react": "19.1.0",

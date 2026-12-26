@@ -105,7 +105,7 @@ export function SettingsActions({ billingConnected }: { billingConnected: boolea
       <section className="rounded-3xl border border-[var(--line)] bg-white p-5 sm:p-6">
         <h2 className="text-lg font-semibold">Automated reminders</h2>
         <p className="mt-2 text-sm text-[var(--muted)]">
-          Runs the same Day 3, 7, and 14 check as the cron endpoint, limited to this workspace.
+          Runs the same Day 3, 7, and 14 check as the daily Netlify schedule at 8:00 AM Asia/Colombo, limited to this workspace.
         </p>
         <button
           type="button"
