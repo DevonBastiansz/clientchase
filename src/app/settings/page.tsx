@@ -61,14 +61,14 @@ export default async function SettingsPage() {
           <SettingsActions billingConnected={health.billing === "configured"} />
         </div>
 
-        <section className="mt-8 rounded-3xl border border-[var(--line)] bg-white p-5 sm:p-6">
+        <section className="mt-8 rounded-lg border border-[var(--line)] bg-[var(--card)] p-5 sm:p-6">
           <h2 className="text-lg font-semibold">Audit log</h2>
           {audit.length === 0 ? (
             <p className="mt-2 text-sm text-[var(--muted)]">No workspace events recorded yet.</p>
           ) : (
             <ul className="mt-4 space-y-3">
               {audit.map((entry) => (
-                <li key={entry.id} className="rounded-2xl bg-[var(--background)] p-3 text-sm">
+                <li key={entry.id} className="rounded-md bg-[var(--background)] p-3 text-sm">
                   <p className="font-medium">{entry.action}</p>
                   <p className="text-[var(--muted)]">
                     {formatDateTime(entry.created_at)}
@@ -86,7 +86,7 @@ export default async function SettingsPage() {
 
 function HealthCard({ title, value, detail }: { title: string; value: string; detail?: string }) {
   return (
-    <article className="rounded-3xl border border-[var(--line)] bg-white p-5">
+    <article className="rounded-lg border border-[var(--line)] bg-[var(--card)] p-5">
       <p className="text-sm text-[var(--muted)]">{title}</p>
       <p className="mt-2 font-medium">{value}</p>
       {detail ? <p className="mt-2 text-sm leading-6 text-[var(--muted)]">{detail}</p> : null}

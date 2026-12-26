@@ -32,7 +32,7 @@ export function SendLinkButton({ requestId, emailLive }: { requestId: string; em
         type="button"
         disabled={busy}
         onClick={() => void send()}
-        className="rounded-full border border-[var(--line)] px-3 py-1.5 text-sm hover:border-[var(--accent)] disabled:opacity-50"
+        className="rounded-md border border-[var(--line)] px-3 py-1.5 text-sm hover:border-[var(--accent)] disabled:opacity-50"
       >
         {emailLive ? "Send magic link to client" : "Log magic link email (preview)"}
       </button>
