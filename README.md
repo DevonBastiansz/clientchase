@@ -28,7 +28,7 @@ npm run dev
 
 Then open [http://localhost:3000](http://localhost:3000) and create an account.
 
-When `DATABASE_URL` is absent, the app uses PGlite in `.pglite/`. Uploaded files stay in that database so a refresh still shows them. Production on Render requires Neon Postgres and never falls back to a simulated viewer.
+When `DATABASE_URL` is absent, the app uses PGlite in `.pglite/`. Uploaded files stay in that database so a refresh still shows them. Production on Netlify requires Neon Postgres and never falls back to a simulated viewer.
 
 ```bash
 npm run typecheck
@@ -38,31 +38,30 @@ npm run build
 npm run db:migrate
 ```
 
-## Render and Neon Postgres
+## Netlify and Neon Postgres
 
-`render.yaml` describes a free Render Node web service. Render runs:
+Production is the Netlify site [https://clientchase-fef9.netlify.app](https://clientchase-fef9.netlify.app), deployed from this repo's `main` branch. `netlify.toml` sets:
 
-- Build: `npm ci && npm run build`
-- Start: `npm run start`
-- Health check: `GET /api/health`
+- Build: `npm run build`
+- Publish directory: `.next`
+- Node: `22`
 
-`npm run start` binds `0.0.0.0` on `PORT` (default `3000`). `npm run build` still succeeds when `DATABASE_URL` is absent. `npm run db:migrate` and runtime startup apply pending migrations when a database URL is present.
+`npm run build` still succeeds when `DATABASE_URL` is absent. `npm run db:migrate` and runtime startup apply pending migrations when a database URL is present. Health check: `GET /api/health`.
 
-Paste these on Render:
+Set these on the Netlify project, with Functions scope so the Next.js runtime and the scheduled reminder function can read them:
 
 - `DATABASE_URL`: Neon pooled connection string, including `sslmode=require`
-- `APP_BASE_URL`: the public `https://` site URL
+- `APP_BASE_URL`: the public `https://` site URL, currently `https://clientchase-fef9.netlify.app`
+- `SESSION_SECRET`: required in production
+- `CLIENTCHASE_REMINDERS_SECRET`: bearer secret for `POST /api/reminders/run`
 - `RESEND_API_KEY`: optional until live email is ready
 - `EMAIL_FROM`: optional custom sender
 - Polar and S3 variables: optional until those services are connected
 - `DATABASE_URL_UNPOOLED`: optional direct Neon URL for migrations
 
-Render can auto-generate:
+`AUTH_MODE` defaults to `standalone`. Leave it unset, or set `AUTH_MODE=standalone`, so owners sign in with email and password on this Netlify site. `ALLOW_PUBLIC_SIGNUP=false` closes new account creation.
 
-- `SESSION_SECRET`
-- `CLIENTCHASE_REMINDERS_SECRET`
-
-`AUTH_MODE` defaults to `standalone`. Set `AUTH_MODE=grok-bot` only if you intentionally want Grok Bot header auth. `ALLOW_PUBLIC_SIGNUP=false` closes new account creation.
+A custom domain is optional. The `netlify.app` URL is enough for owner pages, client magic links, and the daily reminder schedule.
 
 ## Managed Postgres
 
@@ -103,7 +102,19 @@ curl -X POST "$APP_URL/api/reminders/run" \
 
 The owner can also run the same idempotent check for one workspace from `/settings`. That button uses the signed-in session, not the cron secret.
 
-Schedule the bearer endpoint about once a day.
+Production does not need an external cron, assistant, or Grok Bot job. Netlify Scheduled Functions run `reminders-daily` once a day on the published deploy:
+
+- Cron: `30 2 * * *` (UTC)
+- Local time: 8:00 AM Asia/Colombo
+- UTC time: 02:30 UTC
+
+Asia/Colombo is UTC+05:30 all year, so that clock time does not shift with daylight saving. The scheduled function reads `CLIENTCHASE_REMINDERS_SECRET` from the Netlify environment and `POST`s `/api/reminders/run` on this site. The existing bearer endpoint and its auth stay in place.
+
+Scheduled functions run only on published production deploys. Deploy Previews do not fire the daily timer. After a production deploy, confirm the schedule like this:
+
+1. Open the Netlify project **Functions** tab and select `reminders-daily`. It should show a **Scheduled** badge and the next run time.
+2. Click **Run now** to invoke the same check immediately.
+3. Open `/settings` in a workspace. **Automated reminders** should show a new `cron` run with the scan counts.
 
 A stage is due when the request is at least 3, 7, or 14 days old. Each runner pass sends at most one due stage per request, so a missed day catches up without sending three emails at once.
 
@@ -128,5 +139,5 @@ Plan limits:
 ## Notes
 
 - Do not put real client financial documents in the demo until storage, email, and public client-link hosting are production-ready.
-- Local PGlite data is only for development. Render data lives in Neon Postgres.
+- Local PGlite data is only for development. Production data lives in Neon Postgres.
 - Rate limits use Postgres when `DATABASE_URL` is set, and an in-memory fallback only for local PGlite.

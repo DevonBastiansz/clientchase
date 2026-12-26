@@ -52,7 +52,7 @@ export default async function SettingsPage() {
             detail={
               health.lastReminderRun
                 ? `Scanned ${health.lastReminderRun.scanned}, sent ${health.lastReminderRun.sent}, simulated ${health.lastReminderRun.simulated}, skipped ${health.lastReminderRun.skipped}, errors ${health.lastReminderRun.errors}.`
-                : "Use Run due reminders now, or schedule POST /api/reminders/run."
+                : "Netlify runs this check daily at 8:00 AM Asia/Colombo. You can also use Run due reminders now."
             }
           />
         </section>
