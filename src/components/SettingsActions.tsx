@@ -77,7 +77,7 @@ export function SettingsActions({ billingConnected }: { billingConnected: boolea
 
   return (
     <div className="space-y-6">
-      <section className="rounded-3xl border border-[var(--line)] bg-white p-5 sm:p-6">
+      <section className="rounded-lg border border-[var(--line)] bg-[var(--card)] p-5 sm:p-6">
         <h2 className="text-lg font-semibold">Send test email</h2>
         <p className="mt-2 text-sm text-[var(--muted)]">
           Sends one message through the same mailer used for magic links and reminders.
@@ -88,13 +88,13 @@ export function SettingsActions({ billingConnected }: { billingConnected: boolea
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             placeholder="you@company.com"
-            className="min-w-64 flex-1 rounded-xl border border-[var(--line)] px-3 py-2 text-sm"
+            className="min-w-64 flex-1 rounded-md border border-[var(--line)] px-3 py-2 text-sm"
           />
           <button
             type="button"
             disabled={busy || !email.trim()}
             onClick={() => void sendTest()}
-            className="rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+            className="rounded-md bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
           >
             Send test email
           </button>
@@ -102,7 +102,7 @@ export function SettingsActions({ billingConnected }: { billingConnected: boolea
         {emailMessage ? <p className="mt-3 text-sm text-[var(--muted)]">{emailMessage}</p> : null}
       </section>
 
-      <section className="rounded-3xl border border-[var(--line)] bg-white p-5 sm:p-6">
+      <section className="rounded-lg border border-[var(--line)] bg-[var(--card)] p-5 sm:p-6">
         <h2 className="text-lg font-semibold">Automated reminders</h2>
         <p className="mt-2 text-sm text-[var(--muted)]">
           Runs the same Day 3, 7, and 14 check as the daily Netlify schedule at 8:00 AM Asia/Colombo, limited to this workspace.
@@ -111,14 +111,14 @@ export function SettingsActions({ billingConnected }: { billingConnected: boolea
           type="button"
           disabled={busy}
           onClick={() => void runReminders()}
-          className="mt-4 rounded-full border border-[var(--line)] px-4 py-2 text-sm disabled:opacity-50"
+          className="mt-4 rounded-md border border-[var(--line)] px-4 py-2 text-sm disabled:opacity-50"
         >
           Run due reminders now
         </button>
         {reminderMessage ? <p className="mt-3 text-sm text-[var(--muted)]">{reminderMessage}</p> : null}
       </section>
 
-      <section id="billing" className="rounded-3xl border border-[var(--line)] bg-white p-5 sm:p-6">
+      <section id="billing" className="rounded-lg border border-[var(--line)] bg-[var(--card)] p-5 sm:p-6">
         <h2 className="text-lg font-semibold">Billing</h2>
         {billingConnected ? (
           <div className="mt-4 flex flex-wrap gap-2">
@@ -126,7 +126,7 @@ export function SettingsActions({ billingConnected }: { billingConnected: boolea
               type="button"
               disabled={busy}
               onClick={() => void checkout("solo")}
-              className="rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+              className="rounded-md bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
             >
               Checkout Solo
             </button>
@@ -134,7 +134,7 @@ export function SettingsActions({ billingConnected }: { billingConnected: boolea
               type="button"
               disabled={busy}
               onClick={() => void checkout("firm")}
-              className="rounded-full border border-[var(--line)] px-4 py-2 text-sm disabled:opacity-50"
+              className="rounded-md border border-[var(--line)] px-4 py-2 text-sm disabled:opacity-50"
             >
               Checkout Firm
             </button>

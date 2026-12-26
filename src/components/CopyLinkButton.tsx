@@ -16,7 +16,7 @@ export function CopyLinkButton({ path }: { path: string }) {
     <button
       type="button"
       onClick={() => void copy()}
-      className="rounded-full border border-[var(--line)] bg-white px-3 py-1.5 text-sm hover:border-[var(--accent)]"
+      className="rounded-md border border-[var(--line)] bg-[var(--card)] px-3 py-1.5 text-sm hover:border-[var(--accent)]"
     >
       {copied ? "Copied" : "Copy magic link"}
     </button>

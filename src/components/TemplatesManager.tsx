@@ -67,13 +67,13 @@ export function TemplatesManager({ templates }: { templates: Template[] }) {
       <button
         type="button"
         onClick={startCreate}
-        className="rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white"
+        className="rounded-md bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white"
       >
         Create template
       </button>
 
       {editingId ? (
-        <section className="rounded-3xl border border-[var(--line)] bg-white p-5 sm:p-6">
+        <section className="rounded-lg border border-[var(--line)] bg-[var(--card)] p-5 sm:p-6">
           <h2 className="text-lg font-semibold">{editingId === "new" ? "New template" : "Edit template"}</h2>
           <div className="mt-4 grid gap-4">
             <label className="text-sm">
@@ -81,7 +81,7 @@ export function TemplatesManager({ templates }: { templates: Template[] }) {
               <input
                 value={name}
                 onChange={(event) => setName(event.target.value)}
-                className="mt-1 w-full rounded-xl border border-[var(--line)] px-3 py-2"
+                className="mt-1 w-full rounded-md border border-[var(--line)] px-3 py-2"
               />
             </label>
             <label className="text-sm">
@@ -89,7 +89,7 @@ export function TemplatesManager({ templates }: { templates: Template[] }) {
               <input
                 value={description}
                 onChange={(event) => setDescription(event.target.value)}
-                className="mt-1 w-full rounded-xl border border-[var(--line)] px-3 py-2"
+                className="mt-1 w-full rounded-md border border-[var(--line)] px-3 py-2"
               />
             </label>
             {items.map((item, index) => (
@@ -101,7 +101,7 @@ export function TemplatesManager({ templates }: { templates: Template[] }) {
                       current.map((entry, i) => (i === index ? { ...entry, label: event.target.value } : entry)),
                     )
                   }
-                  className="rounded-xl border border-[var(--line)] px-3 py-2"
+                  className="rounded-md border border-[var(--line)] px-3 py-2"
                 />
                 <label className="flex items-center gap-2 text-sm">
                   <input
@@ -127,20 +127,20 @@ export function TemplatesManager({ templates }: { templates: Template[] }) {
             <button
               type="button"
               onClick={() => setItems((current) => [...current, { label: "", required: true }])}
-              className="text-left text-sm font-medium text-[var(--accent)]"
+              className="text-left text-sm font-medium text-[var(--accent-text)]"
             >
               Add item
             </button>
-            {error ? <p className="text-sm text-red-700">{error}</p> : null}
+            {error ? <p className="text-sm text-[var(--danger)]">{error}</p> : null}
             <div className="flex gap-2">
               <button
                 type="button"
                 onClick={() => void save()}
-                className="rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white"
+                className="rounded-md bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white"
               >
                 Save template
               </button>
-              <button type="button" onClick={() => setEditingId(null)} className="rounded-full border border-[var(--line)] px-4 py-2 text-sm">
+              <button type="button" onClick={() => setEditingId(null)} className="rounded-md border border-[var(--line)] px-4 py-2 text-sm">
                 Cancel
               </button>
             </div>
@@ -149,27 +149,27 @@ export function TemplatesManager({ templates }: { templates: Template[] }) {
       ) : null}
 
       {templates.map((template) => (
-        <article key={template.id} className="rounded-3xl border border-[var(--line)] bg-white p-5 sm:p-6">
+        <article key={template.id} className="rounded-lg border border-[var(--line)] bg-[var(--card)] p-5 sm:p-6">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <h2 className="text-lg font-semibold">{template.name}</h2>
               <p className="mt-1 text-sm text-[var(--muted)]">{template.description}</p>
             </div>
             <div className="flex flex-wrap gap-2">
-              <button type="button" onClick={() => startEdit(template)} className="rounded-full border border-[var(--line)] px-3 py-1.5 text-sm">
+              <button type="button" onClick={() => startEdit(template)} className="rounded-md border border-[var(--line)] px-3 py-1.5 text-sm">
                 Edit
               </button>
-              <button type="button" onClick={() => void duplicate(template.id)} className="rounded-full border border-[var(--line)] px-3 py-1.5 text-sm">
+              <button type="button" onClick={() => void duplicate(template.id)} className="rounded-md border border-[var(--line)] px-3 py-1.5 text-sm">
                 Duplicate
               </button>
-              <button type="button" onClick={() => void remove(template.id)} className="rounded-full border border-[var(--line)] px-3 py-1.5 text-sm">
+              <button type="button" onClick={() => void remove(template.id)} className="rounded-md border border-[var(--line)] px-3 py-1.5 text-sm">
                 Delete
               </button>
             </div>
           </div>
           <ul className="mt-4 space-y-2 text-sm">
             {template.items.map((item) => (
-              <li key={item.id} className="flex justify-between rounded-xl bg-[var(--background)] px-3 py-2">
+              <li key={item.id} className="flex justify-between rounded-md bg-[var(--background)] px-3 py-2">
                 <span>{item.label}</span>
                 <span className="text-[var(--muted)]">{item.required ? "Required" : "Optional"}</span>
               </li>

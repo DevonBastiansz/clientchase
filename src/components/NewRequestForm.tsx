@@ -67,7 +67,7 @@ export function NewRequestForm({ templates }: { templates: Template[] }) {
 
   return (
     <form onSubmit={(event) => void onSubmit(event)} className="space-y-6">
-      <section className="rounded-3xl border border-[var(--line)] bg-white p-5 sm:p-6">
+      <section className="rounded-lg border border-[var(--line)] bg-[var(--card)] p-5 sm:p-6">
         <h2 className="text-lg font-semibold">Checklist template</h2>
         <div className="mt-4 grid gap-3 md:grid-cols-3">
           {templates.map((template) => (
@@ -75,7 +75,7 @@ export function NewRequestForm({ templates }: { templates: Template[] }) {
               key={template.id}
               type="button"
               onClick={() => applyTemplate(template.id)}
-              className={`rounded-2xl border p-4 text-left ${
+              className={`rounded-md border p-4 text-left ${
                 templateId === template.id ? "border-[var(--accent)] bg-[var(--accent-soft)]" : "border-[var(--line)]"
               }`}
             >
@@ -86,7 +86,7 @@ export function NewRequestForm({ templates }: { templates: Template[] }) {
         </div>
       </section>
 
-      <section className="rounded-3xl border border-[var(--line)] bg-white p-5 sm:p-6">
+      <section className="rounded-lg border border-[var(--line)] bg-[var(--card)] p-5 sm:p-6">
         <h2 className="text-lg font-semibold">Client and due date</h2>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
           <label className="text-sm">
@@ -94,7 +94,7 @@ export function NewRequestForm({ templates }: { templates: Template[] }) {
             <input
               value={title}
               onChange={(event) => setTitle(event.target.value)}
-              className="mt-1 w-full rounded-xl border border-[var(--line)] px-3 py-2"
+              className="mt-1 w-full rounded-md border border-[var(--line)] px-3 py-2"
               required
             />
           </label>
@@ -104,7 +104,7 @@ export function NewRequestForm({ templates }: { templates: Template[] }) {
               type="date"
               value={dueDate}
               onChange={(event) => setDueDate(event.target.value)}
-              className="mt-1 w-full rounded-xl border border-[var(--line)] px-3 py-2"
+              className="mt-1 w-full rounded-md border border-[var(--line)] px-3 py-2"
             />
           </label>
           <label className="text-sm">
@@ -113,7 +113,7 @@ export function NewRequestForm({ templates }: { templates: Template[] }) {
               type="date"
               value={expiresOn}
               onChange={(event) => setExpiresOn(event.target.value)}
-              className="mt-1 w-full rounded-xl border border-[var(--line)] px-3 py-2"
+              className="mt-1 w-full rounded-md border border-[var(--line)] px-3 py-2"
             />
           </label>
           <label className="text-sm">
@@ -121,7 +121,7 @@ export function NewRequestForm({ templates }: { templates: Template[] }) {
             <input
               value={clientName}
               onChange={(event) => setClientName(event.target.value)}
-              className="mt-1 w-full rounded-xl border border-[var(--line)] px-3 py-2"
+              className="mt-1 w-full rounded-md border border-[var(--line)] px-3 py-2"
               required
             />
           </label>
@@ -131,32 +131,32 @@ export function NewRequestForm({ templates }: { templates: Template[] }) {
               type="email"
               value={clientEmail}
               onChange={(event) => setClientEmail(event.target.value)}
-              className="mt-1 w-full rounded-xl border border-[var(--line)] px-3 py-2"
+              className="mt-1 w-full rounded-md border border-[var(--line)] px-3 py-2"
               required
             />
           </label>
         </div>
       </section>
 
-      <section className="rounded-3xl border border-[var(--line)] bg-white p-5 sm:p-6">
+      <section className="rounded-lg border border-[var(--line)] bg-[var(--card)] p-5 sm:p-6">
         <div className="flex items-center justify-between gap-3">
           <h2 className="text-lg font-semibold">Checklist items</h2>
           <button
             type="button"
             onClick={() => setItems((current) => [...current, { label: "", required: true }])}
-            className="text-sm font-medium text-[var(--accent)]"
+            className="text-sm font-medium text-[var(--accent-text)]"
           >
             Add item
           </button>
         </div>
         <div className="mt-4 space-y-3">
           {items.map((item, index) => (
-            <div key={index} className="grid gap-2 rounded-2xl bg-[var(--background)] p-3 md:grid-cols-[1fr_auto_auto] md:items-center">
+            <div key={index} className="grid gap-2 rounded-md bg-[var(--background)] p-3 md:grid-cols-[1fr_auto_auto] md:items-center">
               <input
                 value={item.label}
                 onChange={(event) => updateItem(index, { label: event.target.value })}
                 placeholder="Item name"
-                className="w-full rounded-xl border border-[var(--line)] bg-white px-3 py-2"
+                className="w-full rounded-md border border-[var(--line)] bg-[var(--card)] px-3 py-2"
               />
               <label className="flex items-center gap-2 text-sm">
                 <input
@@ -178,7 +178,7 @@ export function NewRequestForm({ templates }: { templates: Template[] }) {
         </div>
       </section>
 
-      {error ? <p className="text-sm text-red-700">{error}</p> : null}
+      {error ? <p className="text-sm text-[var(--danger)]">{error}</p> : null}
       {!canSubmit ? (
         <p className="text-sm text-[var(--muted)]">Add a title, client name, client email, and at least one checklist item.</p>
       ) : null}
@@ -186,7 +186,7 @@ export function NewRequestForm({ templates }: { templates: Template[] }) {
       <button
         type="submit"
         disabled={!canSubmit || saving}
-        className="rounded-full bg-[var(--accent)] px-5 py-3 text-sm font-medium text-white disabled:opacity-50"
+        className="rounded-md bg-[var(--accent)] px-5 py-3 text-sm font-medium text-white disabled:opacity-50"
       >
         {saving ? "Creating…" : "Create request and magic link"}
       </button>

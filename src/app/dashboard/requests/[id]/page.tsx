@@ -50,7 +50,7 @@ export default async function RequestDetailPage({ params }: { params: Promise<{ 
           </div>
         </div>
 
-        <div className="mt-6 rounded-3xl border border-[var(--line)] bg-white p-5 sm:p-6">
+        <div className="mt-6 rounded-lg border border-[var(--line)] bg-[var(--card)] p-5 sm:p-6">
           <ProgressBar done={counts.required_done} total={counts.required_total} />
           <p className="mt-3 text-sm text-[var(--muted)]">
             Last reminder:{" "}
@@ -62,14 +62,14 @@ export default async function RequestDetailPage({ params }: { params: Promise<{ 
             <CopyLinkButton path={`/r/${request.token}`} />
             <Link
               href={`/r/${request.token}`}
-              className="rounded-full border border-[var(--line)] px-3 py-1.5 text-sm hover:border-[var(--accent)]"
+              className="rounded-md border border-[var(--line)] px-3 py-1.5 text-sm hover:border-[var(--accent)]"
             >
               Open client portal
             </Link>
             <SendLinkButton requestId={request.id} emailLive={live} />
             {request.status !== "complete" ? (
               <form action={`/api/requests/${request.id}/complete`} method="post">
-                <button type="submit" className="rounded-full border border-[var(--line)] px-3 py-1.5 text-sm">
+                <button type="submit" className="rounded-md border border-[var(--line)] px-3 py-1.5 text-sm">
                   Mark complete
                 </button>
               </form>
@@ -86,11 +86,11 @@ export default async function RequestDetailPage({ params }: { params: Promise<{ 
           />
         </div>
 
-        <section className="mt-6 rounded-3xl border border-[var(--line)] bg-white p-5 sm:p-6">
+        <section className="mt-6 rounded-lg border border-[var(--line)] bg-[var(--card)] p-5 sm:p-6">
           <h2 className="text-lg font-semibold">Checklist</h2>
           <ul className="mt-4 space-y-3">
             {request.items.map((item) => (
-              <li key={item.id} className="rounded-2xl bg-[var(--background)] p-4">
+              <li key={item.id} className="rounded-md bg-[var(--background)] p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="font-medium">{item.label}</p>
                   <span className="text-xs text-[var(--muted)]">{item.required ? "Required" : "Optional"}</span>
@@ -102,7 +102,7 @@ export default async function RequestDetailPage({ params }: { params: Promise<{ 
                     {item.uploads.map((upload) => (
                       <li key={upload.id}>
                         <a
-                          className="text-[var(--accent)] underline-offset-2 hover:underline"
+                          className="text-[var(--accent-text)] underline-offset-2 hover:underline"
                           href={`/api/files/${upload.id}?requestId=${request.id}`}
                         >
                           {upload.filename}
@@ -124,14 +124,14 @@ export default async function RequestDetailPage({ params }: { params: Promise<{ 
           <ReminderPanel request={request} emailLive={live} />
         </div>
 
-        <section className="mt-6 rounded-3xl border border-[var(--line)] bg-white p-5 sm:p-6">
+        <section className="mt-6 rounded-lg border border-[var(--line)] bg-[var(--card)] p-5 sm:p-6">
           <h2 className="text-lg font-semibold">Audit log</h2>
           {audit.length === 0 ? (
             <p className="mt-2 text-sm text-[var(--muted)]">No events recorded for this request yet.</p>
           ) : (
             <ul className="mt-4 space-y-3">
               {audit.map((entry) => (
-                <li key={entry.id} className="rounded-2xl bg-[var(--background)] p-3 text-sm">
+                <li key={entry.id} className="rounded-md bg-[var(--background)] p-3 text-sm">
                   <p className="font-medium">{entry.action}</p>
                   <p className="text-[var(--muted)]">
                     {formatDateTime(entry.created_at)}

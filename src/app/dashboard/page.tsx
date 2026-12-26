@@ -54,35 +54,35 @@ export default async function DashboardPage({
           </div>
           <Link
             href="/dashboard/requests/new"
-            className="rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white"
+            className="rounded-md bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white"
           >
             New request
           </Link>
         </div>
 
-        <form className="mt-6 grid gap-3 rounded-3xl border border-[var(--line)] bg-white p-4 md:grid-cols-[1fr_auto_auto_auto]" method="get">
+        <form className="mt-6 grid gap-3 rounded-lg border border-[var(--line)] bg-[var(--card)] p-4 md:grid-cols-[1fr_auto_auto_auto]" method="get">
           <input
             name="q"
             defaultValue={params.q ?? ""}
             placeholder="Search title, client, or email"
-            className="rounded-xl border border-[var(--line)] px-3 py-2 text-sm"
+            className="rounded-md border border-[var(--line)] px-3 py-2 text-sm"
           />
-          <select name="status" defaultValue={params.status ?? ""} className="rounded-xl border border-[var(--line)] px-3 py-2 text-sm">
+          <select name="status" defaultValue={params.status ?? ""} className="rounded-md border border-[var(--line)] px-3 py-2 text-sm">
             <option value="">All statuses</option>
             <option value="not_started">Not started</option>
             <option value="partial">Partial</option>
             <option value="complete">Complete</option>
           </select>
-          <select name="archived" defaultValue={archived ? "1" : "0"} className="rounded-xl border border-[var(--line)] px-3 py-2 text-sm">
+          <select name="archived" defaultValue={archived ? "1" : "0"} className="rounded-md border border-[var(--line)] px-3 py-2 text-sm">
             <option value="0">Active</option>
             <option value="1">Archived</option>
           </select>
-          <button type="submit" className="rounded-full border border-[var(--line)] px-4 py-2 text-sm">
+          <button type="submit" className="rounded-md border border-[var(--line)] px-4 py-2 text-sm">
             Filter
           </button>
         </form>
         <p className="mt-3 text-sm">
-          <a className="text-[var(--accent)] underline-offset-2 hover:underline" href={`/api/requests/export?${exportQuery.toString()}`}>
+          <a className="text-[var(--accent-text)] underline-offset-2 hover:underline" href={`/api/requests/export?${exportQuery.toString()}`}>
             Export CSV
           </a>
         </p>
@@ -90,19 +90,19 @@ export default async function DashboardPage({
         <div className="mt-8 grid gap-4">
           {requests.length === 0 ? <p className="text-sm text-[var(--muted)]">No requests match this filter.</p> : null}
           {requests.map((request) => (
-            <article key={request.id} className="rounded-3xl border border-[var(--line)] bg-white p-5 sm:p-6">
+            <article key={request.id} className="rounded-lg border border-[var(--line)] bg-[var(--card)] p-5 sm:p-6">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <h2 className="text-lg font-semibold">{request.title}</h2>
                     <StatusBadge status={request.status} />
                     {request.is_demo ? (
-                      <span className="rounded-full bg-[var(--idle-soft)] px-2.5 py-1 text-xs text-[var(--muted)]">
+                      <span className="rounded-md bg-[var(--idle-soft)] px-2.5 py-1 text-xs text-[var(--muted)]">
                         Sample data
                       </span>
                     ) : null}
                     {request.token_revoked_at ? (
-                      <span className="rounded-full bg-[var(--idle-soft)] px-2.5 py-1 text-xs text-[var(--muted)]">
+                      <span className="rounded-md bg-[var(--idle-soft)] px-2.5 py-1 text-xs text-[var(--muted)]">
                         Link revoked
                       </span>
                     ) : null}
@@ -111,7 +111,7 @@ export default async function DashboardPage({
                     {request.client_name} · {request.client_email}
                   </p>
                 </div>
-                <Link href={`/dashboard/requests/${request.id}`} className="text-sm font-medium text-[var(--accent)] underline-offset-2 hover:underline">
+                <Link href={`/dashboard/requests/${request.id}`} className="text-sm font-medium text-[var(--accent-text)] underline-offset-2 hover:underline">
                   Open request
                 </Link>
               </div>
@@ -138,13 +138,13 @@ export default async function DashboardPage({
                 <CopyLinkButton path={`/r/${request.token}`} />
                 <Link
                   href={`/r/${request.token}`}
-                  className="rounded-full border border-[var(--line)] bg-white px-3 py-1.5 text-sm hover:border-[var(--accent)]"
+                  className="rounded-md border border-[var(--line)] bg-[var(--card)] px-3 py-1.5 text-sm hover:border-[var(--accent)]"
                 >
                   Open client portal
                 </Link>
                 <Link
                   href={`/dashboard/requests/${request.id}#reminders`}
-                  className="rounded-full border border-[var(--line)] bg-white px-3 py-1.5 text-sm hover:border-[var(--accent)]"
+                  className="rounded-md border border-[var(--line)] bg-[var(--card)] px-3 py-1.5 text-sm hover:border-[var(--accent)]"
                 >
                   Preview reminders
                 </Link>
@@ -152,7 +152,7 @@ export default async function DashboardPage({
                   <form action={`/api/requests/${request.id}/complete`} method="post">
                     <button
                       type="submit"
-                      className="rounded-full border border-[var(--line)] bg-white px-3 py-1.5 text-sm hover:border-[var(--accent)]"
+                      className="rounded-md border border-[var(--line)] bg-[var(--card)] px-3 py-1.5 text-sm hover:border-[var(--accent)]"
                     >
                       Mark complete
                     </button>

@@ -55,13 +55,13 @@ export function RequestLifecycle({
             type="date"
             value={expiresOn}
             onChange={(event) => setExpiresOn(event.target.value)}
-            className="mt-1 block rounded-xl border border-[var(--line)] px-3 py-2"
+            className="mt-1 block rounded-md border border-[var(--line)] px-3 py-2"
           />
         </label>
         <button
           type="button"
           onClick={() => void linkAction("regenerate")}
-          className="rounded-full border border-[var(--line)] px-3 py-1.5 text-sm"
+          className="rounded-md border border-[var(--line)] px-3 py-1.5 text-sm"
         >
           Regenerate magic link
         </button>
@@ -69,14 +69,14 @@ export function RequestLifecycle({
           type="button"
           disabled={revoked}
           onClick={() => void linkAction("revoke")}
-          className="rounded-full border border-[var(--line)] px-3 py-1.5 text-sm disabled:opacity-50"
+          className="rounded-md border border-[var(--line)] px-3 py-1.5 text-sm disabled:opacity-50"
         >
           {revoked ? "Magic link revoked" : "Revoke magic link"}
         </button>
         <button
           type="button"
           onClick={() => void archive(!archived)}
-          className="rounded-full border border-[var(--line)] px-3 py-1.5 text-sm"
+          className="rounded-md border border-[var(--line)] px-3 py-1.5 text-sm"
         >
           {archived ? "Unarchive" : "Archive"}
         </button>

@@ -15,7 +15,7 @@ export function ClientPortal({ initial }: { initial: PortalRequest }) {
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-8 sm:px-6">
-      <p className="text-sm font-medium text-[var(--accent)]">ClientChase upload portal</p>
+      <p className="text-sm font-medium text-[var(--accent-text)]">ClientChase upload portal</p>
       <div className="mt-2 flex flex-wrap items-center gap-2">
         <h1 className="text-3xl font-semibold tracking-tight">{request.title}</h1>
         <StatusBadge status={request.status} />
@@ -23,11 +23,11 @@ export function ClientPortal({ initial }: { initial: PortalRequest }) {
       <p className="mt-2 text-[var(--muted)]">
         Hi {request.client_name.replace(/[.]+$/, "")}. Upload each item below. No account needed. Due {formatDate(request.due_date)}.
       </p>
-      <div className="mt-6 rounded-3xl border border-[var(--line)] bg-white p-5">
+      <div className="mt-6 rounded-lg border border-[var(--line)] bg-[var(--card)] p-5">
         <ProgressBar done={counts.required_done} total={counts.required_total} />
       </div>
       {locked ? (
-        <div className="mt-4 rounded-2xl bg-[var(--accent-soft)] px-4 py-3 text-sm text-[var(--accent-dark)]">
+        <div className="mt-4 rounded-md bg-[var(--accent-soft)] px-4 py-3 text-sm text-[var(--accent-text)]">
           <p className="font-medium">All required files are in. Thank you.</p>
           <p className="mt-1">This request is complete, so uploads are locked.</p>
         </div>
@@ -132,21 +132,21 @@ function PortalItem({
   }
 
   return (
-    <section className="rounded-3xl border border-[var(--line)] bg-white p-5">
+    <section className="rounded-lg border border-[var(--line)] bg-[var(--card)] p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-semibold">{item.label}</h2>
         <span className="text-xs text-[var(--muted)]">{item.required ? "Required" : "Optional"}</span>
       </div>
 
       {upload ? (
-        <div className="mt-3 rounded-2xl bg-[var(--background)] px-4 py-3 text-sm">
-          <a className="font-medium text-[var(--accent)]" href={`/api/files/${upload.id}?token=${token}`}>
+        <div className="mt-3 rounded-md bg-[var(--background)] px-4 py-3 text-sm">
+          <a className="font-medium text-[var(--accent-text)]" href={`/api/files/${upload.id}?token=${token}`}>
             {upload.filename}
           </a>
           <span className="text-[var(--muted)]"> · {formatBytes(upload.size_bytes)}</span>
           {!locked ? (
             <div className="mt-2 flex gap-3">
-              <button type="button" onClick={() => inputRef.current?.click()} className="text-[var(--accent)]">
+              <button type="button" onClick={() => inputRef.current?.click()} className="text-[var(--accent-text)]">
                 Replace
               </button>
               <button type="button" onClick={() => void removeFile()} className="text-[var(--muted)]">
@@ -168,7 +168,7 @@ function PortalItem({
             const file = event.dataTransfer.files[0];
             if (file && !locked) uploadFile(file);
           }}
-          className={`mt-3 rounded-2xl border border-dashed px-4 py-6 text-center text-sm ${
+          className={`mt-3 rounded-md border border-dashed px-4 py-6 text-center text-sm ${
             dragOver ? "border-[var(--accent)] bg-[var(--accent-soft)]" : "border-[var(--line)]"
           }`}
         >
@@ -177,7 +177,7 @@ function PortalItem({
             <button
               type="button"
               onClick={() => inputRef.current?.click()}
-              className="mt-3 rounded-full bg-[var(--accent)] px-4 py-2 text-white"
+              className="mt-3 rounded-md bg-[var(--accent)] px-4 py-2 text-white"
             >
               Choose file
             </button>
@@ -199,7 +199,7 @@ function PortalItem({
 
       {progress !== null ? (
         <div className="mt-3">
-          <div className="h-2 overflow-hidden rounded-full bg-[var(--idle-soft)]">
+          <div className="h-2 overflow-hidden rounded-md bg-[var(--idle-soft)]">
             <div className="h-full bg-[var(--accent)]" style={{ width: `${progress}%` }} />
           </div>
           <p className="mt-1 text-xs text-[var(--muted)]">Uploading {progress}%</p>
@@ -218,11 +218,11 @@ function PortalItem({
           onBlur={() => {
             if (!locked && note !== item.client_note) void saveNote();
           }}
-          className="mt-1 min-h-20 w-full rounded-xl border border-[var(--line)] px-3 py-2"
+          className="mt-1 min-h-20 w-full rounded-md border border-[var(--line)] px-3 py-2"
         />
       </label>
-      {noteSaved ? <p className="mt-2 text-sm text-[var(--accent)]">Note saved.</p> : null}
-      {error ? <p className="mt-2 text-sm text-red-700">{error}</p> : null}
+      {noteSaved ? <p className="mt-2 text-sm text-[var(--accent-text)]">Note saved.</p> : null}
+      {error ? <p className="mt-2 text-sm text-[var(--danger)]">{error}</p> : null}
     </section>
   );
 }
